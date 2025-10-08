@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Haven Crypto Agencies</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Algebra', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 30px;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #f3ba2f;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav li {
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    nav li:hover {
+      color: #f3ba2f;
+    }
+
+    .market-ticker {
+      display: flex;
+      overflow-x: auto;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 10px 30px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .ticker-item {
+      margin-right: 30px;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    .dashboard {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 30px;
+      gap: 30px;
+      justify-content: center;
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 20px;
+      flex: 1 1 300px;
+      max-width: 400px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .panel:hover {
+      transform: translateY(-5px);
+    }
+
+    .panel h3 {
+      margin-bottom: 15px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 10px;
+    }
+
+    .chart-placeholder {
+      background: rgba(255, 255, 255, 0.05);
+      text-align: center;
+      padding: 40px 0;
+      border-radius: 8px;
+      color: #aaa;
+      font-style: italic;
+      margin-top: 10px;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .modal-content {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 25px;
+      border-radius: 10px;
+      width: 300px;
+      backdrop-filter: blur(15px);
+      position: relative;
+      color: white;
+    }
+
+    .close {
+      position: absolute;
+      right: 15px;
+      top: 10px;
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    form input, form button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 6px;
+    }
+
+    form input {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+
+    form button {
+      background-color: #f3ba2f;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .dashboard {
+        flex-direction: column;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">CryptoBroker</div>
+    <nav>
+      <ul>
+        <li>Markets</li>
+        <li>Trade</li>
+        <li>Earn</li>
+        <li>Wallet</li>
+        <li onclick="openLoginModal()">Login</li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="market-ticker">
+    <div class="ticker-item">BTC/USDT: <span>$26,950</span></div>
+    <div class="ticker-item">ETH/USDT: <span>$1,850</span></div>
+    <div class="ticker-item">BNB/USDT: <span>$210</span></div>
+    <div class="ticker-item">SOL/USDT: <span>$19.50</span></div>
+  </div>
+
+  <div class="dashboard">
+    <div class="panel">
+      <h3>Markets</h3>
+      <ul>
+        <li>BTC/USDT - $26,950</li>
+        <li>ETH/USDT - $1,850</li>
+        <li>BNB/USDT - $210</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Chart</h3>
+      <div class="chart-placeholder">[Trading Chart Placeholder]</div>
+    </div>
+    <div class="panel">
+      <h3>Order Book</h3>
+      <p>[Order Book Placeholder]</p>
+    </div>
+  </div>
+
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeLoginModal()">&times;</span>
+      <h2>Login</h2>
+      <form>
+        <input type="email" placeholder="Email" required />
+        <input type="password" placeholder="Password" required />
+        <button type="submit">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function openLoginModal() {
+      document.getElementById("loginModal").style.display = "flex";
+    }
+
+    function closeLoginModal() {
+      document.getElementById("loginModal").style.display = "none";
+    }
+
+    // Simulate live price updates every 5 seconds
+    setInterval(() => {
+      const items = document.querySelectorAll('.ticker-item span');
+      items.forEach(item => {
+        let current = parseFloat(item.textContent.replace('$', ''));
+        let change = (Math.random() * 10 - 5).toFixed(2);
+        let newPrice = current + parseFloat(change);
+        item.textContent = "$" + newPrice.toFixed(2);
+      });
+    }, 5000);
+  </script>
+
+</body>
+</html>
